@@ -1,0 +1,25 @@
+{
+  "name": "microservices-backend",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm run install:services && npm run install:gateway",
+    "install:services": "cd services/user-service && npm install && cd ../order-service && npm install && cd ../notification-service && npm install && cd ../analytics-service && npm install",
+    "install:gateway": "cd api-gateway && npm install",
+    "dev": "concurrently \"npm run dev:user\" \"npm run dev:order\" \"npm run dev:notification\" \"npm run dev:analytics\" \"npm run dev:gateway\"",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:order": "cd services/order-service && npm run dev",
+    "dev:notification": "cd services/notification-service && npm run dev",
+    "dev:analytics": "cd services/analytics-service && npm run dev",
+    "dev:gateway": "cd api-gateway && npm run dev",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "proto:compile": "npm run proto:user && npm run proto:order",
+    "proto:user": "grpc_tools_node_protoc --js_out=import_style=commonjs:./services/user-service/src/generated --grpc_out=grpc_js:./services/user-service/src/generated --plugin=protoc-gen-grpc=./node_modules/.bin/grpc_tools_node_protoc_plugin -I ./proto ./proto/user.proto",
+    "proto:order": "grpc_tools_node_protoc --js_out=import_style=commonjs:./services/order-service/src/generated --grpc_out=grpc_js:./services/order-service/src/generated --plugin=protoc-gen-grpc=./node_modules/.bin/grpc_tools_node_protoc_plugin -I ./proto ./proto/user.proto ./proto/order.proto"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "grpc-tools": "^1.12.4"
+  }
+}
